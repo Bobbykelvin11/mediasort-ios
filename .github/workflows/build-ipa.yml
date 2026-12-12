@@ -63,6 +63,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$EXT/Info.plist" | grep -qx com.bobbymedia.mediasort.share
           /usr/libexec/PlistBuddy -c "Print :NSExtension:NSExtensionPointIdentifier" "$EXT/Info.plist" | grep -qx com.apple.share-services
           /usr/libexec/PlistBuddy -c "Print :NSPhotoLibraryAddUsageDescription" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :NSPhotoLibraryUsageDescription" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :BGTaskSchedulerPermittedIdentifiers:0" "$APP/Info.plist" | grep -qx com.bobbymedia.mediasort.autosort
           ls -la "$APP" "$APP/PlugIns"
 
       - name: Embed App Group entitlements (ad-hoc signature so your signer keeps them)
